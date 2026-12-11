@@ -26,62 +26,15 @@ st.set_page_config(
 )
 
 
-# =========================================================
-# LOAD CSS
-# =========================================================
+# Load custom CSS
+css_path = Path(__file__).parent / ".streamlit" / "style.css"
 
-if "ui_theme" not in st.session_state:
-    st.session_state.ui_theme = "Light"
-
-
-def load_css():
-    css_path = Path(__file__).parent / "style.css"
-
-    with open(css_path, "r", encoding="utf-8") as f:
-        css = f.read()
-
-    if st.session_state.ui_theme == "Dark":
-        palette = """
-        --bg: #1C211D;
-        --sidebar: #171B18;
-        --surface: #252B26;
-        --surface-hover: #2D352E;
-        --border: #3A433B;
-        --text: #F1F1E9;
-        --muted: #A8B0A4;
-        --accent: #D47A59;
-        --accent-strong: #E18C6B;
-        --accent-soft: #3B2C25;
-        --user-bubble: #2B332C;
-        --code-bg: #141815;
-        --table-head: #303830;
-        --shadow: rgba(0, 0, 0, .18);
-        """
-    else:
-        palette = """
-        --bg: #F4F4EF;
-        --sidebar: #EBEDE5;
-        --surface: #FBFBF7;
-        --surface-hover: #F0F1E9;
-        --border: #D9DCD1;
-        --text: #292D27;
-        --muted: #73786E;
-        --accent: #B65335;
-        --accent-strong: #98442D;
-        --accent-soft: #F2E1D9;
-        --user-bubble: #E8EBE1;
-        --code-bg: #222922;
-        --table-head: #E8EBE2;
-        --shadow: rgba(35, 42, 34, .05);
-        """
-
+if css_path.exists():
     st.markdown(
-        f"<style>{css}\n:root {{ {palette} }}</style>",
-        unsafe_allow_html=True
+        f"<style>{css_path.read_text(encoding='utf-8')}</style>",
+        unsafe_allow_html=True,
     )
 
-
-load_css()
 
 
 # =========================================================
@@ -114,19 +67,6 @@ with st.sidebar:
         st.session_state.pending_confirmation = None
         st.session_state.confirmed_question = None
         st.rerun()
-
-    st.markdown(
-        '<div class="sidebar-section">Appearance</div>',
-        unsafe_allow_html=True
-    )
-
-    st.radio(
-        "Theme",
-        ["Light", "Dark"],
-        horizontal=True,
-        key="ui_theme",
-        label_visibility="collapsed"
-    )
 
     st.markdown(
         '<div class="sidebar-section">Your database</div>',

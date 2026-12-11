@@ -1,0 +1,22 @@
+
+[theme]
+font = "sans serif"
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#B65335"
+backgroundColor = "#F4F4EF"
+secondaryBackgroundColor = "#FBFBF7"
+textColor = "#292D27"
+linkColor = "#98442D"
+borderColor = "#D9DCD1"
+showWidgetBorder = true
+
+[theme.dark]
+primaryColor = "#D47A59"
+backgroundColor = "#1C211D"
+secondaryBackgroundColor = "#252B26"
+textColor = "#F1F1E9"
+linkColor = "#E18C6B"
+borderColor = "#3A433B"
+showWidgetBorder = true
