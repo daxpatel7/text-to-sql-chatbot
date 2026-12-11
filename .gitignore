@@ -1,5 +1,26 @@
+
+# Environment variables and secrets
 .env
-venv/
-__pycache__/
-*.pyc
+.env.*
+!.env.example
 .streamlit/secrets.toml
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Test and temporary files
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,241 @@
+
+/* Text-to-SQL AI — clean, theme-aware styling */
+
+/* Prevent content from hiding behind Streamlit's top header */
+.block-container {
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    letter-spacing: -0.025em;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    border-right: 1px solid rgba(128, 128, 128, 0.20);
+}
+
+.sidebar-title {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin-bottom: 1rem;
+}
+
+.sidebar-section {
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.75;
+    margin: 1rem 0 0.5rem;
+}
+
+.database-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 12px;
+    margin-top: 0.4rem;
+}
+
+.database-card strong,
+.database-card span {
+    display: block;
+}
+
+.database-card span {
+    font-size: 0.82rem;
+    opacity: 0.72;
+    margin-top: 0.2rem;
+}
+
+.database-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: #438B68;
+}
+
+/* Brand header */
+.brand-name {
+    font-size: 1.35rem;
+    line-height: 1.4;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin-left: -150px;
+}
+
+.brand-subtitle {
+    font-size: 0.88rem;
+    opacity: 0.72;
+    margin-top: 0.15rem;
+    margin-left: -150px;
+}
+
+/* Welcome screen */
+.welcome-wrap {
+    max-width: 760px;
+    margin: 3rem auto 2rem;
+    text-align: center;
+}
+
+.welcome-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    margin: 1rem 0 0.65rem;
+}
+
+.welcome-title {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+}
+
+.welcome-text {
+    max-width: 620px;
+    margin: 0%;
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.75;
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: 10px;
+    transition: border-color 0.15s ease,
+                background-color 0.15s ease;
+}
+
+.stButton > button[kind="primary"] {
+    color: #FFFFFF;
+}
+
+.stButton > button[kind="primary"]:disabled,
+.stButton > button[kind="primary"]:disabled p {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+.stButton > button[kind="primary"]:disabled {
+    filter: saturate(0.2);
+    cursor: not-allowed;
+}
+
+/* Inputs */
+.stTextInput input,
+.stChatInput textarea {
+    border-radius: 12px;
+}
+
+[data-testid="stChatInput"] {
+    padding-top: 0.25rem;
+}
+
+[data-testid="stChatInput"] textarea {
+    min-height: 2.8rem;
+}
+
+/* Chat messages */
+[data-testid="stChatMessage"] {
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 14px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* SQL and result labels */
+.sql-label,
+.result-label {
+    font-size: 0.85rem;
+    font-weight: 650;
+    margin: 0.65rem 0 0.4rem;
+}
+
+/* Workflow trace */
+.tool-trace {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    letter-spacing: 0.025em;
+    opacity: 0.72;
+    margin-bottom: 0.7rem;
+}
+
+.tool-trace i {
+    font-style: normal;
+    opacity: 0.55;
+}
+
+/* SQL code block */
+[data-testid="stCodeBlock"] {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Data table */
+[data-testid="stDataFrame"] {
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Clarification card */
+.clarification-card {
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 12px;
+    margin-bottom: 0.65rem;
+}
+
+.clarification-title {
+    font-weight: 600;
+}
+
+/* Metrics, expanders and alerts */
+[data-testid="stMetric"],
+[data-testid="stExpander"],
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+[data-testid="stMetric"] {
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    padding: 0.75rem;
+}
+
+hr {
+    border-color: rgba(128, 128, 128, 0.22);
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 3.8rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .welcome-wrap {
+        margin-top: 1.5rem;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 0.75rem;
+    }
+
+    .tool-trace {
+        gap: 0.3rem;
+        font-size: 0.67rem;
+    }
+}

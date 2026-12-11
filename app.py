@@ -26,21 +26,15 @@ st.set_page_config(
 )
 
 
-# =========================================================
-# LOAD CSS
-# =========================================================
+# Load custom CSS
+css_path = Path(__file__).parent / ".streamlit" / "style.css"
 
-def load_css():
-    css_path = Path(__file__).parent / "style.css"
+if css_path.exists():
+    st.markdown(
+        f"<style>{css_path.read_text(encoding='utf-8')}</style>",
+        unsafe_allow_html=True,
+    )
 
-    with open(css_path, "r", encoding="utf-8") as f:
-        st.markdown(
-            f"<style>{f.read()}</style>",
-            unsafe_allow_html=True
-        )
-
-
-load_css()
 
 
 # =========================================================
@@ -77,7 +71,16 @@ with st.sidebar:
     st.markdown(
         '<div class="sidebar-section">Your database</div>',
         unsafe_allow_html=True
-    )   
+    )
+
+    st.markdown(
+        '<div class="database-card">'
+        '<div class="database-dot"></div>'
+        '<div><strong>Northwind SQLite</strong>'
+        '<span>Read-only query workspace</span></div>'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
 
 # =========================================================
@@ -323,6 +326,7 @@ def process_question(question, skip_clarification=False):
             else:
 
                 st.markdown(
+                    '<div class="tool-trace"><span>SCHEMA CONTEXT</span><i>→</i><span>SQL VALIDATION</span><i>→</i><span>SQLITE EXECUTION</span></div>'
                     '<div class="sql-label">Generated SQL</div>',
                     unsafe_allow_html=True
                 )
@@ -462,6 +466,7 @@ for index, message in enumerate(st.session_state.messages):
             if message.get("sql"):
 
                 st.markdown(
+                    '<div class="tool-trace"><span>SCHEMA CONTEXT</span><i>→</i><span>SQL VALIDATION</span><i>→</i><span>SQLITE EXECUTION</span></div>'
                     '<div class="sql-label">Generated SQL</div>',
                     unsafe_allow_html=True
                 )
@@ -566,10 +571,11 @@ if not st.session_state.messages:
     st.image("logo.png", width=64)
 
     st.markdown(
-        '<div class="welcome-title">How can I help with your database?</div>'
+        '<div class="welcome-eyebrow">NORTHWIND WORKSPACE</div>'
+        '<div class="welcome-title">Ask your data a question.</div>'
         '<div class="welcome-text">'
-        'Ask questions about your Northwind database using normal English, '
-        'Hinglish or Gujarati.'
+        'Explore your Northwind database in plain English, Hinglish or Gujarati. '
+        'I’ll turn your question into a validated SQL query and show the results.'
         '</div>',
         unsafe_allow_html=True
     )
@@ -582,7 +588,7 @@ if not st.session_state.messages:
 # =========================================================
 
 question = st.chat_input(
-    "Message Text-to-SQL AI..."
+    "Ask about customers, orders, products..."
 )
 
 if question:
